@@ -103152,7 +103152,7 @@ $1(a){var s=A.tR(a,null)
 return s==null?0:s},
 $S:131}
 A.asJ.prototype={
-$1(a){var s=null,r=A.ah(18),q=this.a,p=A.ak("ServeSmart ka naya version ("+q+") aa gaya hai.\n\nRefresh dabao, app naye version par khul jayegi.",s,s,s,B.a2M,s,s)
+$1(a){var s=null,r=A.ah(18),q=this.a,p=A.ak("A new version of ServeSmart ("+q+") is available.\n\nTap Refresh to load the latest version.",s,s,s,B.a2M,s,s)
 return A.jQ(A.b([A.h1(B.a63,new A.asH(a),s),A.j6(B.a5i,new A.asI(q),A.hd(s,s,B.aH,s,s,s,s,s,s,B.i,s,s,s,s,s,s,s,s,s,s))],t.p),B.ae,p,s,s,s,!1,new A.bo(r,B.q),B.X3)},
 $S:40}
 A.asH.prototype={
