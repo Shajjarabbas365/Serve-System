@@ -1,19 +1,6 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
   <base href="/Serve-System/">
 
   <meta charset="UTF-8">
@@ -33,14 +20,50 @@
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
   <script src="flutter_bootstrap.js" async></script>
+
+  <!-- Install ServeSmart button (PWA) -->
+  <script>
+    (function () {
+      var deferredPrompt = null;
+      var btn = null;
+
+      function isInstalled() {
+        return window.matchMedia('(display-mode: standalone)').matches ||
+               window.navigator.standalone === true;
+      }
+
+      function makeButton() {
+        if (btn || isInstalled()) return;
+        btn = document.createElement('button');
+        btn.textContent = 'Install ServeSmart';
+        btn.setAttribute('style',
+          'position:fixed;right:16px;bottom:16px;z-index:99999;' +
+          'background:#16A34A;color:#fff;border:none;border-radius:999px;' +
+          'padding:12px 20px;font:600 14px Roboto,Arial,sans-serif;' +
+          'box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer;');
+        btn.onclick = function () {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function () {
+            deferredPrompt = null;
+            if (btn) { btn.remove(); btn = null; }
+          });
+        };
+        document.body.appendChild(btn);
+      }
+
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        makeButton();
+      });
+
+      window.addEventListener('appinstalled', function () {
+        deferredPrompt = null;
+        if (btn) { btn.remove(); btn = null; }
+      });
+    })();
+  </script>
 </body>
 </html>
